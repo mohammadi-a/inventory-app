@@ -1,0 +1,113 @@
+@import "tailwindcss";
+@import "../public/fonts.css";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-gray-0: oklch(100% 0 0);
+  --color-gray-50: oklch(0.985 0.002 247.839);
+  --color-gray-100: oklch(0.967 0.003 264.542);
+  --color-gray-200: oklch(0.928 0.006 264.531);
+  --color-gray-300: oklch(0.872 0.01 258.338);
+  --color-gray-400: oklch(0.707 0.022 261.325);
+  --color-gray-500: oklch(0.551 0.027 264.364);
+  --color-gray-600: oklch(0.446 0.03 256.802);
+  --color-gray-700: oklch(0.373 0.034 259.733);
+  --color-gray-800: oklch(0.278 0.033 256.848);
+  --color-gray-900: oklch(0.21 0.034 264.665);
+  --color-gray-950: oklch(0.13 0.028 261.692);
+  --color-app-bg: oklch(0.985 0.002 247.839);
+  --color-error: rgb(255, 71, 87);
+  --rose-500: #f43f5e;
+
+  --font-sans: "Vazir", sans-serif;
+}
+
+@variant dark {
+  --color-gray-950: oklch(0.985 0.002 247.839);
+  --color-gray-900: oklch(0.967 0.003 264.542);
+  --color-gray-800: oklch(0.928 0.006 264.531);
+  --color-gray-700: oklch(0.872 0.01 258.338);
+  --color-gray-600: oklch(0.707 0.022 261.325);
+  --color-gray-500: oklch(0.551 0.027 264.364);
+  --color-gray-400: oklch(0.446 0.03 256.802);
+  --color-gray-300: oklch(0.373 0.034 259.733);
+  --color-gray-200: oklch(0.278 0.033 256.848);
+  --color-gray-100: oklch(0.21 0.034 264.665);
+  --color-gray-50: oklch(0.13 0.028 261.692);
+  --color-gray-0: oklch(0% 0 0);
+  --color-app-bg: oklch(0.21 0.034 264.665);
+}
+
+@layer components {
+  .textField__input {
+    @apply w-full bg-transparent md:w-auto py-3 px-4 rounded-xl text-gray-600 border border-gray-500 hover:border-gray-500 focus:border-blue-600 focus:bg-transparent transition-all duration-300 ease-out focus-visible:outline-none  dark:focus:bg-transparent;
+  }
+  .btn {
+    @apply px-3 py-1 font-bold rounded-xl transition-all duration-300;
+  }
+  .btn--primary {
+    @apply px-4 py-3 bg-gray-900 text-white hover:bg-gray-600 shadow-lg shadow-gray-300 dark:shadow-gray-200 dark:bg-gray-500;
+  }
+  .btn--secondary {
+    @apply bg-transparent border border-gray-500 text-gray-500 py-3;
+  }
+}
+
+html,
+body {
+  /* padding: 0; */
+  /* margin: 0; */
+  /* font-family: "Vazir"; */
+  min-height: 100vh;
+  user-select: none;
+}
+
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+  /* border: none;
+  padding: 0;
+  margin: 0; */
+  outline: none;
+}
+
+.modal {
+  min-height: 170px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #0f172a;
+  padding: 1rem;
+  border-radius: 1rem;
+  box-shadow: 1px 1px 50px #475569;
+}
+
+.modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #475569;
+  color: var(--color-gray-500);
+}
+
+.backdrop {
+  width: 100vw;
+  height: 100vh;
+  position: fixed;
+  inset: 0;
+  background-color: rgba(63, 69, 76, 0.8);
+  z-index: 1;
+}
+
+.icon {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.modal__header .close {
+  color: var(--rose-500);
+}
+
