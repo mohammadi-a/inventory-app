@@ -1,10 +1,10 @@
-import { useEffect, useState } from "react";
+import { useMemo, useState } from "react";
 import TextField from "../../ui/TextField";
 import Select from "../../ui/Select";
 import ProductsFilteredRow from "./ProductsFilteredRow";
 import useProdAndCat from "../../context/ProdAndCatContext";
 
-function FilterProducts({ newProduct, setNewProduct }) {
+function FilterProducts() {
   const [search, setSearch] = useState("");
   const [filterSelectedCat, setFilterSelectedCat] = useState("All");
   const [sortBy, setSortBy] = useState("latest");
@@ -46,32 +46,27 @@ function FilterProducts({ newProduct, setNewProduct }) {
     setFilterSelectedCat(e.target.value);
   };
 
-  useEffect(() => {
-    const filteredProduct = product.filter((item) =>
-      item.title.includes(search),
+  const visibleProducts = useMemo(() => {
+    const term = search.trim().toLowerCase();
+
+    const filtered = product.filter((item) =>
+      item.title.toLowerCase().includes(term),
     );
 
-    let sortedProducts;
-    if (sortBy === "earliest") {
-      sortedProducts = filteredProduct.sort(
-        (a, b) => new Date(a.createdAt) - new Date(b.createdAt),
-      );
-    } else {
-      sortedProducts = filteredProduct.sort(
-        (a, b) => new Date(b.createdAt) - new Date(a.createdAt),
-      );
-    }
+    const sorted = [...filtered].sort((a, b) =>
+      sortBy === "earliest"
+        ? new Date(a.createdAt) - new Date(b.createdAt)
+        : new Date(b.createdAt) - new Date(a.createdAt),
+    );
 
-    if (filterSelectedCat === "All") {
-      const filteredProductsByCat = sortedProducts;
-      setNewProduct(filteredProductsByCat);
-    } else {
-      const filteredProductsByCat = sortedProducts.filter(
-        (item) => item.prodCategory === filterSelectedCat,
-      );
-      setNewProduct(filteredProductsByCat);
-    }
-  }, [search, sortBy, filterSelectedCat, product]);
+    if (filterSelectedCat === "All") return sorted;
+
+    return sorted.filter((item) => item.prodCategory === filterSelectedCat);
+  }, [product, search, sortBy, filterSelectedCat]);
+
+  const onDelete = (id) => {
+    setProduct((prev) => prev.filter((item) => item.id !== id));
+  };
 
   return (
     <div className="text-sm lg:text-lg">
@@ -91,7 +86,7 @@ function FilterProducts({ newProduct, setNewProduct }) {
         <Select
           style={"flex items-center justify-between w-full gap-x-4"}
           label="sort"
-          name={sortBy}
+          name="sort"
           value={sortBy}
           onChange={handleSort}
           options={sortOptions}
@@ -107,19 +102,14 @@ function FilterProducts({ newProduct, setNewProduct }) {
         <Select
           style={"flex items-center justify-between w-full gap-x-4"}
           label="category"
-          id="category"
-          name={filterSelectedCat}
+          name="category"
           value={filterSelectedCat}
           onChange={handleFilterProductsByCat}
           options={catOptions}
         />
       </div>
       <div>
-        <ProductsList
-          newProduct={newProduct}
-          setNewProduct={setNewProduct}
-          setProduct={setProduct}
-        />
+        <ProductsList products={visibleProducts} onDelete={onDelete} />
       </div>
     </div>
   );
@@ -127,19 +117,13 @@ function FilterProducts({ newProduct, setNewProduct }) {
 
 export default FilterProducts;
 
-export function ProductsList({ newProduct, setNewProduct, setProduct }) {
-  const onDelete = (id) => {
-    const updatedProducts = newProduct.filter((item) => item.id !== id);
-    setProduct(updatedProducts);
-    setNewProduct(updatedProducts);
-  };
-
+export function ProductsList({ products, onDelete }) {
   return (
     <div className="whitespace-nowrap overflow-auto ">
       <h2 className="font-bold text-gray-500 mb-5 border-b border-b-gray-500 text-sm lg:text-lg">
         Product List
       </h2>
-      {newProduct.map((item) => {
+      {products.map((item) => {
         return (
           <ProductsFilteredRow key={item.id} item={item} onDelete={onDelete} />
         );

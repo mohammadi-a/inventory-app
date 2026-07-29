@@ -1,11 +1,10 @@
 import RHFTextField from "../../ui/RHFTextField";
-import RHFSelect from "../../ui/RHFSelect"
-import { useEffect } from "react";
+import RHFSelect from "../../ui/RHFSelect";
 import useProdAndCat from "../../context/ProdAndCatContext";
 import { useForm } from "react-hook-form";
 
-function CreateProductForm({ setNewProduct }) {
-  const { product, setProduct, category } = useProdAndCat();
+function CreateProductForm() {
+  const { setProduct, category } = useProdAndCat();
 
   const {
     register,
@@ -15,20 +14,16 @@ function CreateProductForm({ setNewProduct }) {
   } = useForm();
 
   const onSubmit = (data) => {
-      setProduct((prev) => [
-        ...prev,
-        {
-          id: Math.random(),
-          createdAt: new Date().toISOString(),
-         ...data,
-        },
-      ]);
-     reset();
+    setProduct((prev) => [
+      ...prev,
+      {
+        id: crypto.randomUUID(),
+        createdAt: new Date().toISOString(),
+        ...data,
+      },
+    ]);
+    reset();
   };
-
-  useEffect(() => {
-    setNewProduct(product);
-  }, [product]);
 
   return (
     <div>
@@ -59,6 +54,8 @@ function CreateProductForm({ setNewProduct }) {
           required
           validationSchema={{
             required: "a number for quantity required",
+            valueAsNumber: true,
+            min: { value: 0, message: "quantity must be 0 or more" },
           }}
           errors={errors}
         />

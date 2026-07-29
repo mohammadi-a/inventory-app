@@ -16,6 +16,7 @@ function RHFTextField({
       </label>
       <input
         className="textField__input"
+        id={name}
         name={name}
         {...register(name, validationSchema)}
         type={type}

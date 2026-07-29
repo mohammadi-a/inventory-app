@@ -48,6 +48,7 @@ function CreateCategoryForm({ open, setOpen }) {
         />
         <div className="flex gap-x-2 justify-center items-center">
           <button
+            type="button"
             onClick={() => {
               setOpen((prev) => !prev);
             }}

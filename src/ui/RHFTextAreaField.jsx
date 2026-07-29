@@ -1,7 +1,6 @@
-function RHFTextField({
+function RHFTextAreaField({
   label,
   name,
-  type = "text",
   register,
   required,
   validationSchema = {},
@@ -16,9 +15,9 @@ function RHFTextField({
       </label>
       <textarea
         className="textField__input w-full"
+        id={name}
         name={name}
         {...register(name, validationSchema)}
-        type={type}
         autoComplete="off"
       />
       {errors && errors[name] && (
@@ -30,4 +29,4 @@ function RHFTextField({
   );
 }
 
-export default RHFTextField;
+export default RHFTextAreaField;

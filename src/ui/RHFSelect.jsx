@@ -16,6 +16,7 @@ function RHFSelect({
         {label} {required && <span className="text-error">*</span>}
       </label>
       <select
+        id={name}
         name={name}
         {...register(name, validationSchema)}
         className={`textField__input ${width}`}
