@@ -15,6 +15,7 @@ function TextField({
       <input
         className="textField__input w-auto"
         value={value}
+        id={name}
         name={name}
         onChange={onChange}
         type={type}

@@ -8,7 +8,7 @@ export function useLocalStorageState( key, initialState ) {
   
   useEffect(() => {
     localStorage.setItem(key, JSON.stringify(value))
-  }, [value]);
+  }, [key, value]);
   
   return [value, setIsValue];
 }

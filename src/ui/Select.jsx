@@ -14,6 +14,7 @@ function Select({
         {label}
       </label>
       <select
+        id={name}
         name={name}
         onChange={onChange}
         value={value}
